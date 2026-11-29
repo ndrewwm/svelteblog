@@ -9,7 +9,7 @@ slug: chiang-stories-of-your-life-and-others
 added: 2026-11-19
 started: 2026-11-19
 finished: null
-pct: 79
+pct: 84
 stars: null
 mode: ebook
 who: null
