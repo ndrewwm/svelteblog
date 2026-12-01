@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { MediaQuery } from 'svelte/reactivity';
   import jStat from 'jstat';
   import { Plot, Line, Text } from 'svelteplot';
   import { range } from 'd3';

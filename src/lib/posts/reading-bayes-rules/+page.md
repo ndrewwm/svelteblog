@@ -1,7 +1,7 @@
 ---
-title: "Reading Bayes Rules"
+title: "Reading Bayes Rules (part 1)"
 author: Andrew Moore
-date: "2026-11-22"
+date: "2026-11-30"
 slug: reading-bayes-rules
 description: >
   My notes/summary of what I've learned thus far while reading "Bayes Rules!"
@@ -14,6 +14,7 @@ math: typst
 <script>
   import GammaPrior from './GammaPrior.svelte';
   import GammaModel from './GammaModel.svelte';
+  import GammaModelUpdated from './GammaModelUpdated.svelte';
 </script>
 
 Despite personal interests, I haven't had an opportunity to take coursework that approaches statistics from a specifically Bayesian perspective. I've wanted to build up my knowledge in this area, and found Gelman et al.'s [_Bayesian Data Analysis_](https://sites.stat.columbia.edu/gelman/book/) (BDA) rigorous, but a bit steep. 
@@ -45,7 +46,7 @@ The probability measure and set of events must satisfy some crucial mathematical
 cal(P) = {P_theta, theta in Theta}.
 ``` -->
 
-I'll try to make this more concrete with an example. Let's assume we're assisting a teacher studying whether a particular pedagogy can be used to increase student reading rates. The teacher uses the pedagogy in their classroom, and they plan to provide us with a dataset $`(X_1, X_2, ..., X_n)`$. Each $`X_i`$ records the number of books that student $`i`$ finished during April of the most recent school year. Using this information, let's construct a probability model for our study.
+I'll try to make this more concrete with an example. Let's assume we're assisting a teacher studying whether a particular pedagogy can be used to increase student reading rates. The teacher uses the pedagogy in their classroom, and they plan to provide us with a dataset $`(X_1, X_2, ..., X_n)`$. Each $`X_i`$ records the number of books that student $`i`$ finished during September of the most recent school year. Using this information, let's construct a probability model for our study.
 
 For each individual student, we're recording the count of books they report having finished reading. Thus, the possible _outcomes_ that each $`X_i`$ could take (our sample space) is the set of positive integers, which we write as
 ```math
@@ -194,9 +195,14 @@ lambda &~ "Gamma"(alpha = #prior_alpha, beta = #prior_beta) \
 lambda|arrow(x) &~ "Gamma"(alpha = #(prior_alpha + sum_x), beta = #(prior_beta + n))
 ```
 
-Plotting our (scaled) likelihood, prior, and posterior together as curves, we can see that the posterior distribution is a compromise between the sample data's likelihood and our prior. The likelihood function shows the values of $`lambda`$ that our data is most compatible with. However, our posterior combines our sample's information with what we knew prior to data collection. Our results indicate that students in this class are finishing close to 1.3 books in a month, a bit lower than what we'd expect from the literature. We can also compute a _range_ of plausible values for $`lambda`$, called a _credible interval_. In our case, the 95% credible interval for $`lambda`$ is [0.98, 1.7].
+Plotting our (scaled) likelihood, prior, and posterior together as curves, we can see that the posterior distribution is a compromise between the sample data's likelihood and our prior. The likelihood function shows the values of $`lambda`$ that our data is most compatible with. However, our posterior combines our sample's information with what we knew prior to data collection. Our results indicate that students in this class are finishing close to 1.3 books in a month, a bit lower than what we'd expect from the literature.
 
 <GammaModel />
+
+We can also compute a _range_ of plausible values for $`lambda`$, called a _credible interval_. In our case, the 95% credible interval for $`lambda`$ is [0.98, 1.7]. This credible interval is a range of values that satisfies
+```math
+P(0.98 <= lambda <= 1.7) = 0.95.
+```
 
 In evaluating the pedagogy based on our (small) sample, we can compute a few additional summaries. First, our colleague is interested in knowing whether students learning under this approach are finishing more books than the district's average. Drawing from survey data, the district's best guess is that students at the same grade level in this school's district are completing around 1 book per month. Based on our posterior distribution, we have 
 ```math
@@ -205,17 +211,41 @@ P(lambda > 1|arrow(x)) = 1 - integral_0^1 f(lambda|arrow(x)) dif lambda approx 0
 
 Being able to answer our colleague's question in a straightforward fashion is an appealing aspect of Bayesian inference. We don't even need to evaluate the integral by hand, `1 - pgamma(1, 51.25, 39)` in R is enough to answer our question. In light of the data we currently have, our teacher has directional evidence that the pedagogy is associated with their students finishing more books. The results would be more compelling if we had data from another class that _wasn't_ using the pedagogy or data from the class before the new approach. Without a comparison, we can't rule out other factors that might explain the improved reading rates. For example, our colleague might simply be effective at motivating their students and the pedagogy's benefits are negligible. However, they could be encouraging if other teachers were interested in exploring its use.
 
-  Another way we could summarize this result is by using the _prior_ and _posterior odds_.
+  Another way we could summarize this result is by using the _prior_ and _posterior odds_. These summaries are probability ratios of an alternative hypothesis $`H_1`$ versus a null hypothesis $`H_0`$, using the prior and posterior distributions, respectively. What we can see is that both our prior and posterior odds greatly favor the claim that $`lambda > 1`$, given that each of their values is above 1.0. In conversing with our colleague, we'd say that our data suggests that the alternative hypothesis is about 27 times more likely than the null. Finally, we can compute the _Bayes factor_, which is a ratio of the prior and posterior odds. This value summarizes how our understanding of $`H_1`$ has adjusted after observing the data. In our case, the value is less than 1.0, indicating the plausability of $`H_1`$ decreased slightly. Phrased differently, our choice for the prior was _more optimistic_ about the plausability of $`H_1`$, and our collected data makes this hypothesis less convincing.
 
 ```math
-H_0: & lambda <= 1 \
-H_1: & lambda > 1 \
+H_0&: lambda <= 1 \
+H_1&: lambda > 1 \
 "prior odds" &= P(H_1)/P(H_0) = (1 - integral_0^1 f(lambda) dif lambda)/(integral_0^1 f(lambda) dif lambda) approx 28.4 \
 "posterior odds" &= P(H_1|arrow(x))/P(H_0|arrow(x)) = (1 - integral_0^1 f(lambda|arrow(x)) dif lambda)/(integral_0^1 f(lambda|arrow(x)) dif lambda) approx 27.6 \
 "Bayes factor" &= "posterior odds"/"prior odds" approx 0.97
 ```
 
 # Yesterday's posterior, today's prior
+
+To conclude, we'll look at how sequentially arriving data can be smoothly incorporated into an updated analysis. Let's assume our colleague has collected another month of reading data from their students:
+```math
+// same seed as above, generated after 'x'
+// xp <- rpois(24, 1.38)
+arrow(x^*) &= (x^*_1, x^*_2, ..., x^*_n) = (3, 0, 2, 0, 3, 0, 3, 3, 3, 2, 2, 1, 2, 2, 0, 1, 2, 1, 2, 0, 0, 1, 1, 0) \
+         n &= 24 \
+ sum x^*_i &= 34.
+```
+
+As with our initial analysis, each observation $`x^*_i`$ is a count of the books finished by student $`i`$, so we can continue to use the Poisson likelihood. Additionally, rather than starting from scratch, we can use our posterior from September as our new prior distribution. Our updated posterior distribution $`f(lambda|arrow(x^*))`$ is calculated via conjugacy:
+```math
+X^*_i|lambda &~ "Poisson"(lambda) \
+lambda &~ "Gamma"(alpha = 51.25, beta = 39) \
+lambda|arrow(x^*) &~ "Gamma"(alpha = #{51.25 + 34}, beta = #{39 + 24})
+```
+
+<GammaModelUpdated />
+
+Based on the posterior distribution, the expected value for $`lambda`$ is {((51.25 + 34)/(39 + 24)).toFixed(2)}, slightly higher than what we saw in the first month of data. Our 95% credible interval is [1.1, 1.7], rounding to the first digit. Running our hypothesis tests again, our posterior odds are
+```math
+P(H_1|arrow(x^*))/P(H_0|arrow(x^*)) = (1 - integral_0^1 f(lambda|arrow(x^*)) dif lambda)/(integral_0^1 f(lambda|arrow(x^*)) dif lambda) approx 227.6
+```
+with a corresponding Bayes factor of 8.24. Again, while we lack the ability to say whether the new pedagogy is responsible for changes in the students' reading habits, we have evidence that the averge number of books being completed is _increasing_ and that our hypothesis that $`lambda > 1`$ is more plausible with an additional month of data.
 
 ---
 
