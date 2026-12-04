@@ -7,7 +7,7 @@ pages: 484
 slug: deutscher-prophet
 started: 2026-11-30
 finished: null
-pct: 1
+pct: 13
 stars: null
 mode: audiobook
 who: null
