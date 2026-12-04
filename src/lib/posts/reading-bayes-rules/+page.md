@@ -92,7 +92,8 @@ E(f(x|lambda)) = "Var"(f(x|lambda)) = lambda.
 
 Everything in the preceding section is within the realm of probability theory. Probability theory gives us a notation for talking about outcomes and events, as well as a means to assign probability values to events in our sample space. However, in practice we're never handed the values of the parameters in our model. Instead, we collect (or receive) a dataset $`D`$ that has been sampled from the data generating process $`f(theta)`$ we're hoping to learn about:
 ```math
-D &= {X_1, X_2, ..., X_n: X_i ~ f(theta)}.
+D &= (X_1, X_2, ..., X_n) \
+X_i &~ f(theta).
 ```
 
 It's from the collected data points that we produce estimates for $`theta`$. The process of producing estimates for unknown parameters using sample data falls within the general practice of statistical inference. For Bayesian inference, the machine that produces an estimate, which we refer to as a _posterior distribution_ $`f(theta|D)`$, is called Bayes' Theorem:
