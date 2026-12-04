@@ -19,7 +19,7 @@ math: typst
 
 Despite personal interests, I haven't had an opportunity to take coursework that approaches statistics from a specifically Bayesian perspective. I've been aware of Gelman et al.'s [_Bayesian Data Analysis_](https://sites.stat.columbia.edu/gelman/book/) (BDA) textbook, and have attempted to read it on my own, but its material is a bit steep. 
 
-With the intention of working my way up to BDA's material, I looked around for other options to get started. This led me to [_Bayes Rules! An Introduction to Applied Bayesian Modeling_](https://www.bayesrulesbook.com/), by Alicia Johnson, Miles Ott, and Mine Dogucu. Unlike BDA, which is aimed at graduate students, _Bayes Rules!_ is meant to be approachable for undergraduate students.
+With the intention of working my way up to reading BDA, I looked around for other options to get started. This led me to [_Bayes Rules! An Introduction to Applied Bayesian Modeling_](https://www.bayesrulesbook.com/), by Alicia Johnson, Miles Ott, and Mine Dogucu. Unlike BDA, which is aimed at graduate students, _Bayes Rules!_ is meant to be approachable for undergraduate students.
 
 I've been gradually working through _Bayes Rules!_ via its online website that the authors graciously provide to readers. I've found the textbook to be quite accessible and an enjoyable read, as far as textbooks go. For each chapter, I've been keeping notes and completing exercises to check my understanding of the material. At the time of writing, I've gone through chapters 1 through 8. This post is meant to summarize what I've learned up to this point, an attempt to write down what I think I can explain to others (in a condensed form).
 
