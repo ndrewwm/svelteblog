@@ -90,6 +90,11 @@ body::-webkit-scrollbar-thumb {
   background-color: var(--main-txt-color);
 }
 
+html {
+  scrollbar-color: var(--bulma-text) var(--bulma-background);
+  scrollbar-width: auto;
+}
+
 input {
   color: var(--main-txt-color);
   background-color: var(--main-bg-color);
