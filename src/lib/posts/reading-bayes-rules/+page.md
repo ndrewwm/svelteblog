@@ -1,12 +1,12 @@
 ---
-title: "Reading Bayes Rules (part 1)"
+title: "Reading Bayes Rules!"
 author: Andrew Moore
-date: "2026-11-30"
+date: "2026-12-03"
 slug: reading-bayes-rules
 description: >
   My notes/summary of what I've learned thus far while reading "Bayes Rules!"
 draft: false
-categories: []
+categories: [statistics, math]
 preview: null
 math: typst
 ---
@@ -17,11 +17,11 @@ math: typst
   import GammaModelUpdated from './GammaModelUpdated.svelte';
 </script>
 
-Despite personal interests, I haven't had an opportunity to take coursework that approaches statistics from a specifically Bayesian perspective. I've wanted to build up my knowledge in this area, and found Gelman et al.'s [_Bayesian Data Analysis_](https://sites.stat.columbia.edu/gelman/book/) (BDA) rigorous, but a bit steep. 
+Despite personal interests, I haven't had an opportunity to take coursework that approaches statistics from a specifically Bayesian perspective. I've been aware of Gelman et al.'s [_Bayesian Data Analysis_](https://sites.stat.columbia.edu/gelman/book/) (BDA) textbook, and have attempted to read it on my own, but its material is a bit steep. 
 
-With the intention of working my way up to BDA's material, I've looked around for other options to get started. This led me to [_Bayes Rules! An Introduction to Applied Bayesian Modeling_](https://www.bayesrulesbook.com/), by Alicia Johnson, Miles Ott, and Mine Dogucu. Unlike BDA, which is aimed at graduate students, _Bayes Rules!_ is meant to be approachable for undergraduate students.
+With the intention of working my way up to BDA's material, I looked around for other options to get started. This led me to [_Bayes Rules! An Introduction to Applied Bayesian Modeling_](https://www.bayesrulesbook.com/), by Alicia Johnson, Miles Ott, and Mine Dogucu. Unlike BDA, which is aimed at graduate students, _Bayes Rules!_ is meant to be approachable for undergraduate students.
 
-I've been gradually working through _Bayes Rules!_ via its online website that the authors graciously provide to readers. For each chapter, I've been keeping notes and completing a smattering of the exercises that interest me. At the time of writing, I've gone through chapters 1 through 8. This post is meant to summarize what I've learned up to this point, an attempt to write down what I think I can explain to others (in a condensed form).
+I've been gradually working through _Bayes Rules!_ via its online website that the authors graciously provide to readers. I've found the textbook to be quite accessible and an enjoyable read, as far as textbooks go. For each chapter, I've been keeping notes and completing exercises to check my understanding of the material. At the time of writing, I've gone through chapters 1 through 8. This post is meant to summarize what I've learned up to this point, an attempt to write down what I think I can explain to others (in a condensed form).
 
 # Foundations: what is the task of "statistics"?
 
@@ -33,12 +33,18 @@ In the work of research or evaluation, statisticians are tasked with proposing a
 
 ## What is a probability model?
 
-Here we'll introduce a bit of notation. A probability model $`cal(P) = (Omega, cal(F), P)`$ for an experiment[^1] consists of:
+We use _probability models_ to mathematically represent a random process or experiment. An experiment can be something as simple as as a single throw of a die or coin flip, and as complicated as a voter's choice at the ballot box. Here we'll introduce a bit of notation. A probability model $`cal(P) = (Omega, cal(F), P)`$ for an experiment consists of:
 - a sample space, $`Omega`$: the complete set of possible outcomes for an experiment,
 - events, $`cal(F)`$: subsets of outcomes in the sample space, and 
-- a probability measure, $`P`$: a mathematical rule for assigning probability values to each outcome and event.
+- a probability measure, $`P`$: a mathematical rule for assigning probability values to each event.
 
-The probability measure and set of events must satisfy some crucial mathematical properties[^2], but I won't delve into these in detail.
+$`cal(F)`$ and $`P`$ must each satisfy a few crucial properties. First, $`cal(F)`$ must be what's called a $`sigma`$-algebra. Unpacking this this definition is outside my current aims, so I'll greatly simplify it by saying it's a set of "non-pathological" or "nice" subsets of $`Omega`$. Second, $`P`$ must behave in the following way:
+- It can only return values between 0 and 1: $`P: cal(F) -> [0, 1]`$
+- The sample space itself has probability 1: $`P(Omega) = 1`$.
+- For any set of events $`{A_1, A_2, A_3, ...} in cal(F)`$ that are pairwise disjoint, $`P`$ is _countably additive_: 
+  ```math
+  P(union.big_(i=1)^infinity A_i) = sum_(i=1)^infinity P(A_i).
+  ```
 
 <!-- For example, a probability model $cal(P)$ can be a set of probability distributions, $P$ with different parameter values $theta$:
 
@@ -46,7 +52,7 @@ The probability measure and set of events must satisfy some crucial mathematical
 cal(P) = {P_theta, theta in Theta}.
 ``` -->
 
-I'll try to make this more concrete with an example. Let's assume we're assisting a teacher studying whether a particular pedagogy can be used to increase student reading rates. The teacher uses the pedagogy in their classroom, and they plan to provide us with a dataset $`(X_1, X_2, ..., X_n)`$. Each $`X_i`$ records the number of books that student $`i`$ finished during September of the most recent school year. Using this information, let's construct a probability model for our study.
+Let's try to make this more concrete with an example. Let's assume we're assisting a teacher studying whether a particular pedagogy can help increase student reading rates. The teacher has started using the pedagogy in their classroom, and they plan to provide us with a dataset $`(X_1, X_2, ..., X_n)`$. Each $`X_i`$ records the number of books that student $`i`$ finished during September of the most recent school year. Using this information, let's construct a probability model for our study.
 
 For each individual student, we're recording the count of books they report having finished reading. Thus, the possible _outcomes_ that each $`X_i`$ could take (our sample space) is the set of positive integers, which we write as
 ```math
@@ -64,7 +70,7 @@ P(X=x|lambda) = f(x|lambda) = (lambda^x e^(-lambda))/x! "for" x in {0, 1, 2, ...
 ```
 Adopting the Poisson distribution as our measure is equivalent to assuming that each $`X_i`$ is a draw from a Poisson distribution, which we write as $`X_i ~ "Poisson"(lambda).`$ In general, when we want to refer to a random variable $`X`$ being a draw from an arbitrary (possibly unnamed) distribution $`f`$, we write $`X ~ f(theta)`$.
 
-Probability distributions have _parameters_ that control their behavior, such as their center and spread. The Poisson distribution has a single parameter, which is customarily denoted by the greek letter $`lambda`$ (lambda). Here, $`lambda`$ is a rate (reflecting the average number of books completed in 30 days), and thus it's a real number that can take any value grater than 0. If we know or have a value for $`lambda`$, we can compute the probabilities for different events. Say we knew that students finish an average of 3 books per month (which implies $`lambda = 3`$). We could then calculate the probability of a student finishing 5 books: 
+Probability distributions have _parameters_ that control their behavior, such as their center and spread. The Poisson distribution has a single parameter, which is customarily denoted by the greek letter $`lambda`$ (lambda). Here, $`lambda`$ is a rate (reflecting the average number of books completed in 30 days), and thus it's a real number that can take any value greater than 0. If we know or have a value for $`lambda`$, we can compute the probabilities for different events. Say we knew that students finish an average of 3 books per month (which implies $`lambda = 3`$). We could then calculate the probability of a student finishing 5 books: 
 ```math
 P(X=5|lambda=3) = f(5|3) = frac(3^5 e^(-3), 5!) approx 0.101.
 ```
@@ -89,14 +95,14 @@ Everything in the preceding section is within the realm of probability theory. P
 D &= {X_1, X_2, ..., X_n: X_i ~ f(theta)}.
 ```
 
-It's from the collected data points that we produce estimates for $`theta`$. The process of producing estimates for unknown parameters using sample data is called statistical inference. For Bayesian inference, the machine that produces an estimate, which we refer to as a _posterior distribution_ $`f(theta|D)`$, is called Bayes' Theorem:
+It's from the collected data points that we produce estimates for $`theta`$. The process of producing estimates for unknown parameters using sample data falls within the general practice of statistical inference. For Bayesian inference, the machine that produces an estimate, which we refer to as a _posterior distribution_ $`f(theta|D)`$, is called Bayes' Theorem:
 ```math
-f(theta|D) = (P(theta)L(theta|D))/P(D).
+f(theta|D) = (f(theta)L(theta|D))/(integral L(theta|D) dif theta).
 ```
 
 In natural language, you could read this expression as "the posterior distribution is equal to the product of the _prior distribution_ and the data's _likelihood_, divided by the probability of the data." We'll see how we estimate a posterior distribution from our sample next, but it's worth noting a few aspects of this formula. 
 
-First, our estimate for $`theta`$ is itself a probability distribution: $`f(theta|D)`$. Translating this notation a bit, our posterior distribution is a function that produces values between 0 and 1 for each value of $`theta,`$ _conditioned_ on collected data $`D`$. This means that questions such as "what is the probability that $`theta`$ is between 3 and 8?" can be calculated directly:
+First, our estimate for $`theta`$ is itself a probability distribution: $`f(theta|D)`$. Translating this notation a bit, our posterior distribution is a function that produces values between 0 and 1 for each value of $`theta,`$ _conditioning_ on collected data $`D`$. This means that questions such as "what is the probability that $`theta`$ is between 3 and 8?" can be calculated directly:
 ```math
 P(3 <= theta <= 8|D) = cases(
   sum_(theta=3)^8 f(theta|D) "if" theta "takes discrete values,",
@@ -144,7 +150,7 @@ L(lambda|arrow(x)) &= product_(i = 1)^n f(x_i|lambda)  &("joint likelihood funct
             &= frac(lambda^(sum x_i) e^(-n lambda), product x_i !) \
             &= (lambda^#sum_x e^(-#n lambda))/#factorial_x \ \
 
-f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x)))/ (integral_lambda L(lambda|arrow(x)) dif lambda) prop f(lambda) L(lambda|arrow(x)) &("posterior distribution")
+f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x)))/ (integral L(lambda|arrow(x)) dif lambda) prop f(lambda) L(lambda|arrow(x)) &("posterior distribution")
 ```
 
 All that's left is to choose a prior distribution, $`f(lambda)`$. In the above we have a stand-in, $`g(theta)`$, but in order to find a posterior distribution we'll need to specify an actual probability density function to combine with our likelihood.
@@ -158,11 +164,11 @@ In particular, we'll aim to show the following claim: $`lambda|arrow(x) ~ "Gamma
 ```math
 lambda &~ "Gamma"(alpha, beta) "for" alpha,beta > 0 \
 f(lambda) &= beta^alpha / Gamma(alpha) lambda^(alpha - 1) e^(-beta lambda) "for" lambda > 0 & ("probability density function for the prior")  \
-f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x))) / (integral_lambda L(lambda|arrow(x)) dif lambda) & ("Bayes' Theorem") \
+f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x))) / (integral L(lambda|arrow(x)) dif lambda) & ("Bayes' Theorem") \
   &= ((beta^alpha)/Gamma(alpha) dot lambda^(alpha - 1) e^(-beta lambda))
      dot (frac(lambda^(sum x_i) e^(-n lambda), product x_i !)) 
-     dot 1/(integral_lambda L(lambda|arrow(x)) dif lambda) \
-  &= (beta^alpha)/(Gamma(alpha) (product x_i !) (integral_lambda L(lambda|arrow(x)) dif lambda))
+     dot 1/(integral L(lambda|arrow(x)) dif lambda) \
+  &= (beta^alpha)/(Gamma(alpha) (product x_i !) (integral L(lambda|arrow(x)) dif lambda))
      dot (lambda^(sum x_i) e^(-n lambda))
      dot (lambda^(alpha - 1) e^(-beta lambda)) "      " & ("isolating constant terms") \
   &prop (lambda^(sum x_i) e^(-n lambda))
@@ -171,6 +177,8 @@ f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x))) / (integral_lambda L(lambda
 ```
 
 As we can see, the kernel of $`f(lambda|arrow(x))`$ has the same dependency on $`lambda`$ as that of the prior $`f(lambda)`$. After removing constants from the expression, they both take the form of $`lambda^(qed - 1) e^(-qed lambda)`$, i.e., the form used by the Gamma distribution. Aside from the Gamma-Poisson model we're discussing, several well-known models have conjugate priors, including the _Beta-Binomial_, and the _Normal-Normal_ models. A key part of their attractiveness is that they greatly simplify the computational work needed to derive the posterior distribution. In our case, we merely need to have values for $`alpha, beta, sum x_i,`$ and $`n`$.
+
+It might be that I need multiple descriptions in order to grasp a concept, but the way that prior/posterior conjugacy is explained in _Bayes Rules!_ is done well. In chapters 3 and 5, for each conjugate family discussed, the authors carefully walk step through the product of the prior/likelihood (as I did above) to illustrate how the structure (kernel) of the prior is preserved. In practice, conjugacy gives us nice formulas for updating a prior distribution with data, but _Bayes Rules!_ helped me understand where these mechanics come from.
 
 # Tuning our prior based on existing information
 Based on our colleague's preliminary research about the pedagogy being implemented, they have some bounds for $`lambda`$ that can inform our analysis. In other classes that have implemented this pedagogy, students finish about 1.5 books in a monthly period. Further, only about 5% of studies in the literature show completion rates under 1. We can use this empirical information to specify the values for our prior distribution's hyperparameters: $`alpha`$ and $`beta`$.
@@ -247,12 +255,13 @@ P(H_1|arrow(x^*))/P(H_0|arrow(x^*)) = (1 - integral_0^1 f(lambda|arrow(x^*)) dif
 ```
 with a corresponding Bayes factor of 8.24. Again, while we lack the ability to say whether the new pedagogy is responsible for changes in the students' reading habits, we have evidence that the averge number of books being completed is _increasing_ and that our hypothesis that $`lambda > 1`$ is more plausible with an additional month of data.
 
----
+# In summary
 
-<!-- In the above, I've attempted to concisely describe what we're doing when we use statistical methods, and what characterizes Bayesian methods in particular. I want to linger briefly on what appeals to me about the Bayesian approach. First, I appreciate how the approach emphasizes the work of writing down precisely what we're estimating and assuming. Even if certain approaches are very established (like using the Poisson distribution to model counts of events in period), we can be explicit on what exactly we're up to. Second, the approach requires us to think about our estimates and assumptions as _distributions._ It's not always possible to define and observe the entirety of a population of interest. We're often working with the data that we have, rather than the data we'd like. For brief moments, there might be "true" parameter values at the population level for an outcome of interest, but the world is constantly moving. In light of this, it _feels_ better to me to focus on what's _plausible_ (or not) for a parameter's value, given the data that we have in the moment. Lastly, I think it's extremely useful that the approach explicitly acknowledges that we (humans) possess prior beliefs before approaching a dataset. These beliefs ought to be transparent and encoded into the model we're constructing. Sometimes these beliefs are "strong", reflecting particular hypotheses that stem from theoretical knowledge or previous empirical studies. Alternatively, sometimes we merely want to _constrain_ the range of parameters to reflect our awareness of what's possible to occur within a physical system. Further, if we have data arriving periodically, we should be able to rationally update our understanding in light of what we already know. -->
+In writing this post, I've roughly followed the trajectory that the authors take in _Bayes Rules!_, with some small departures and a limitation to using one example across each section. Out of the many things I've gained from reading the textbook, I feel I've gained an appreciation for how helpful and important it is to mathematically specify the models that you're making use of. Once you've written the down names of your priors/likelihoods/posteriors, you're that much closer to visualizing and simulating them.
 
-[^1]: An 'experiment' is...
-[^2]: The set of events $`cal(F)`$ must be what's referred to as a $`sigma`$-algebra, and the probability measure $`P`$ must be countably additive (that is, $`P(A union B) = P(A) + P(B)`$ for all disjoint events $`A, B subset cal(F)`$).
+Additionally, having worked through a number of examples at this point, I've enjoyed the pragmatic feel of the Bayesian approach. We need ways to incorporate existing information we have before data is collected, and it's not uncommon for our analyses to be updated with future waves of data. In my experience, these problems don't have the most comfortable solutions within a Frequentist approach. It feels clean to write out a prior distribution; the fact that it can be debated or critiqued is an upside! The cumulative nature of Bayesian inference is also reassuring; regardless of how/when data might arrive, you'll reach the same posterior distribution when the final dataset is analyzed.
+
+I'm looking forward to finishing the rest of the book. The coming chapters focus on regression modeling, including hierarchical regression models. The latter is something I've seen numerous practitioners note as being easier to specify within the Bayesian approach, so I'm excited to see how the authors handle this topic.
 
 <style>
   h1, h2 {
