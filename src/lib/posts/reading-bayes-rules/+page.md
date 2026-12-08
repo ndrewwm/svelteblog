@@ -41,7 +41,7 @@ We use _probability models_ to mathematically represent a random process or expe
 $`cal(F)`$ and $`P`$ must each satisfy a few crucial properties. First, $`cal(F)`$ must be what's called a $`sigma`$-algebra. Unpacking this this definition is outside my current aims, so I'll greatly simplify it by saying it's a set of "non-pathological" or "nice" subsets of $`Omega`$. Second, $`P`$ must behave in the following way:
 - It can only return values between 0 and 1: $`P: cal(F) -> [0, 1]`$
 - The sample space itself has probability 1: $`P(Omega) = 1`$.
-- For any set of events $`{A_1, A_2, A_3, ...} in cal(F)`$ that are pairwise disjoint, $`P`$ is _countably additive_: 
+- For any set of events $`A_1, A_2, A_3, ... in cal(F)`$ that are pairwise disjoint, $`P`$ is _countably additive_: 
   ```math
   P(union.big_(i=1)^infinity A_i) = sum_(i=1)^infinity P(A_i).
   ```
@@ -98,7 +98,7 @@ X_i &~ f(theta).
 
 It's from the collected data points that we produce estimates for $`theta`$. The process of producing estimates for unknown parameters using sample data falls within the general practice of statistical inference. For Bayesian inference, the machine that produces an estimate, which we refer to as a _posterior distribution_ $`f(theta|D)`$, is called Bayes' Theorem:
 ```math
-f(theta|D) = (f(theta)L(theta|D))/(integral L(theta|D) dif theta).
+f(theta|D) = (f(theta)L(theta|D))/(integral f(theta) L(theta|D) dif theta).
 ```
 
 In natural language, you could read this expression as "the posterior distribution is equal to the product of the _prior distribution_ and the data's _likelihood_, divided by the probability of the data." We'll see how we estimate a posterior distribution from our sample next, but it's worth noting a few aspects of this formula. 
@@ -151,7 +151,7 @@ L(lambda|arrow(x)) &= product_(i = 1)^n f(x_i|lambda)  &("joint likelihood funct
             &= frac(lambda^(sum x_i) e^(-n lambda), product x_i !) \
             &= (lambda^#sum_x e^(-#n lambda))/#factorial_x \ \
 
-f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x)))/ (integral L(lambda|arrow(x)) dif lambda) prop f(lambda) L(lambda|arrow(x)) &("posterior distribution")
+f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x)))/ (integral_0^infinity f(lambda) L(lambda|arrow(x)) dif lambda) prop f(lambda) L(lambda|arrow(x)) &("posterior distribution")
 ```
 
 All that's left is to choose a prior distribution, $`f(lambda)`$. In the above we have a stand-in, $`g(theta)`$, but in order to find a posterior distribution we'll need to specify an actual probability density function to combine with our likelihood.
@@ -165,11 +165,11 @@ In particular, we'll aim to show the following claim: $`lambda|arrow(x) ~ "Gamma
 ```math
 lambda &~ "Gamma"(alpha, beta) "for" alpha,beta > 0 \
 f(lambda) &= beta^alpha / Gamma(alpha) lambda^(alpha - 1) e^(-beta lambda) "for" lambda > 0 & ("probability density function for the prior")  \
-f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x))) / (integral L(lambda|arrow(x)) dif lambda) & ("Bayes' Theorem") \
+f(lambda|arrow(x)) &= (f(lambda) L(lambda|arrow(x))) / (integral_0^infinity f(lambda) L(lambda|arrow(x)) dif lambda) & ("Bayes' Theorem") \
   &= ((beta^alpha)/Gamma(alpha) dot lambda^(alpha - 1) e^(-beta lambda))
      dot (frac(lambda^(sum x_i) e^(-n lambda), product x_i !)) 
-     dot 1/(integral L(lambda|arrow(x)) dif lambda) \
-  &= (beta^alpha)/(Gamma(alpha) (product x_i !) (integral L(lambda|arrow(x)) dif lambda))
+     dot 1/(integral_0^infinity f(lambda) L(lambda|arrow(x)) dif lambda) \
+  &= (beta^alpha)/(Gamma(alpha) (product x_i !) (integral_0^infinity f(lambda) L(lambda|arrow(x)) dif lambda))
      dot (lambda^(sum x_i) e^(-n lambda))
      dot (lambda^(alpha - 1) e^(-beta lambda)) "      " & ("isolating constant terms") \
   &prop (lambda^(sum x_i) e^(-n lambda))

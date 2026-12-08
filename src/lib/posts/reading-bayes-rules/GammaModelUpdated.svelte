@@ -23,7 +23,6 @@
       po: posterior.pdf(l),
     }
   });
-  console.log(data);
 </script>
 
 <Plot 
