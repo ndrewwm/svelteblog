@@ -66,7 +66,8 @@ The events $`cal(F)`$ in our sample space are subsets of $`Omega`$, which we can
 
 Lastly, to complete our probability model $`cal(P)`$, we need a probability measure $`P`$. One candidate is the Poisson distribution: 
 ```math
-P(X=x|lambda) = f(x|lambda) = (lambda^x e^(-lambda))/x! "for" x in {0, 1, 2, ...}.
+f(x|lambda) &= (lambda^x e^(-lambda))/x! "for" x in {0, 1, 2, ...} " " &("Poisson probability mass function") \
+P(A) &= sum_(a in A) f(a|lambda) " " &("probability measure").
 ```
 Adopting the Poisson distribution as our measure is equivalent to assuming that each $`X_i`$ is a draw from a Poisson distribution, which we write as $`X_i ~ "Poisson"(lambda).`$ In general, when we want to refer to a random variable $`X`$ being a draw from an arbitrary (possibly unnamed) distribution $`f`$, we write $`X ~ f(theta)`$.
 
@@ -77,8 +78,8 @@ P(X=5|lambda=3) = f(5|3) = frac(3^5 e^(-3), 5!) approx 0.101.
 
 We could also compute the probability of a student finishing less than 3 books:
 ```math
-P(X<3|lambda=3) &= sum_(x=0)^(2) P(X=x|lambda=3) \
-  &= P(X=0|lambda=3) + P(X=1|lambda=3) + P(X=2|lambda=3) \
+P(X<3|lambda=3) &= sum_(x=0)^2 f(x|lambda=3) \
+  &= f(0|lambda=3) + f(1|lambda=3) + f(2|lambda=3) \
   &= (3^0 e^(-3))/0! + (3^1 e^(-3))/1! + (3^2 e^(-3))/2! \
   &approx 0.242.
 ```
