@@ -1,13 +1,14 @@
 ---
-title: "The Prophet: The Life of Leon Trotsky"
+title: "The Prophet Armed: Trotsky, 1879-1921
 author: Isaac Deutscher
-year: 1952
-isbn: 9781859844519
+year: 1954
+publication_date: 2003-12-18
+isbn: 9781859844410
 pages: 484
-slug: deutscher-prophet
+slug: deutscher-prophet-vol-1
 started: 2026-11-30
 finished: null
-pct: 18
+pct: 86
 stars: null
 mode: audiobook
 who: null
