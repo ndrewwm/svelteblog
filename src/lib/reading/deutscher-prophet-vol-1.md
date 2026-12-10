@@ -1,5 +1,5 @@
 ---
-title: "The Prophet Armed: Trotsky, 1879-1921
+title: "The Prophet Armed: Trotsky, 1879-1921"
 author: Isaac Deutscher
 year: 1954
 publication_date: 2003-12-18
