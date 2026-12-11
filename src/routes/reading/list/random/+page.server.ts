@@ -7,6 +7,5 @@ export async function load({ fetch }) {
   // Get a random book from the array
   const index = Math.floor(Math.random() * readingList.length);
   const book = readingList[index];
-  const url = book.path.replace("/src/lib/reading/", "").replace("/list", "").replace(".md", "");
-  throw redirect(303, `/reading/${url}`);
+  throw redirect(303, `/reading/${book.slug}`);
 }

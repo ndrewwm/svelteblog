@@ -1,7 +1,27 @@
 <script lang="ts">
   import dayjs from 'dayjs';
   import ReadingHeader from '../ReadingHeader.svelte';
-  let { data } = $props();
+
+  interface Book {
+    title: string,
+    author: string,
+    slug: string,
+    pages: number,
+    added: string,
+    fiction?: boolean,
+    owned?: boolean,
+    who?: string,
+    on_deck?: number,
+  }
+
+  interface Props {
+    data: { books: Book[] }
+  }
+
+  let { data }: Props = $props();
+
+  let onDeck = $derived(data.books.filter((book) => book.on_deck !== undefined));
+  let fullList = $derived(data.books.filter((book) => book.on_deck === undefined));
 </script>
 
 <svelte:head>
@@ -13,61 +33,62 @@
 
 <ReadingHeader />
 
-<div class="block">
-  <p class="block">
-    This is a list of books that I'm planning on reading.
-    They're sorted by the date I've added them.
-  </p>
-  <a href="/reading/list/random">
-    <button class="button is-primary">
-      Random Book
-    </button>
-  </a>
-  <a href="/reading/list/suggest">
-    <button class="button">Suggest a book for me to read</button>
-  </a>
-</div>
-
-<table class="list">
-  <thead>
-    <tr>
-      <th>Added</th>
-      <th>Tags</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    {#each data.books as book}
+{#snippet bookList(books: Book[])}
+  <table class="list mb-3">
+    <thead>
       <tr>
-        <td class="dt pt-2 pb-2">
-          <p class="subtitle is-size-7">
-            {dayjs(book.meta.added).format("YY.MM.DD")}
-          </p>
-        </td>
-        <td>
-          {#if book.meta.fiction}
-            <div class="tag is-success">fiction</div>
-          {/if}
-          {#if book.meta.who}
-            {#each book.meta.who.split(",") as name}
-              <div class="tag is-danger">{name.toLowerCase()}</div>
-            {/each}
-          {/if}
-        </td>
-        <td class=" pt-2 pb-2">
-          <a class="title is-size-6" href="/reading/{book.meta.slug}">{book.meta.title}</a>
-          <p class="subtitle is-size-6">
-            {book.meta.author}
-            {#if book.meta.pages}
-              <br>
-              {book.meta.pages} pages
-            {/if}
-          </p>
-        </td>
+        <th>Title</th>
+        <th>Added</th>
+        <th>Tags</th>
       </tr>
-    {/each}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {#each books as book}
+        <tr>
+          <td class=" pt-2 pb-2">
+            <a class="title is-size-6" href="/reading/{book.slug}">{book.title}</a>
+            <p class="subtitle is-size-6">
+              {book.author}
+              {#if book.pages}
+                <br>
+                {book.pages} pages
+              {/if}
+            </p>
+          </td>
+          <td class="dt pt-2 pb-2">
+            <p class="subtitle is-size-7">
+              {dayjs(book.added).format("YY.MM.DD")}
+            </p>
+          </td>
+          <td>
+            {#if book.fiction}
+              <div class="tag is-success">fiction</div>
+            {/if}
+            {#if book.who}
+              {#each book.who.split(",") as name}
+                <div class="tag m-1 is-danger">{name.toLowerCase()}</div>
+              {/each}
+            {/if}
+            {#if book.owned}
+              <div class="tag mt-1 is-success">on-shelf</div>
+            {/if}
+          </td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+{/snippet}
+
+{#if onDeck.length > 0}
+  <p class="block">Here's what I'm planning on reading next:</p>
+  {@render bookList(onDeck)}
+{/if}
+
+<p class="block">
+  Here's a list of {onDeck.length > 0 ? "other" : ""} books I want to read, sorted by the date I added them. 
+  Want to visit a <a href="/reading/list/random">random book?</a>
+</p>
+{@render bookList(fullList)}
 
 <style>
   a {

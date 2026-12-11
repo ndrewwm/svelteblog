@@ -10,7 +10,7 @@ pages: 307
 pct: null
 mode: null
 stars: null
-owned: null
+owned: true
 who: Nick
 fiction: true
 slug: crouch-pines

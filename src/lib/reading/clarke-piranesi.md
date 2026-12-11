@@ -10,7 +10,7 @@ pages: 272
 pct: null
 mode: null
 stars: null
-owned: null
+owned: true
 who: Piper
 slug: clarke-piranesi
 ---

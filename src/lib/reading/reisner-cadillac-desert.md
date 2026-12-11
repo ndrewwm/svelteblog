@@ -12,6 +12,8 @@ pct: null
 stars: null
 mode: ebook
 who: jenny
+owned: true
+on_deck: 0
 ---
 
 <!-- Remember, 400-2,000 words is the target range. Ideally <1,000. -->

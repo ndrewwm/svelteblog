@@ -6,6 +6,7 @@ publication_date: 2003-12-18
 isbn: 9781859844410
 pages: 484
 slug: deutscher-prophet-vol-1
+added: 2026-11-30
 started: 2026-11-30
 finished: null
 pct: 86

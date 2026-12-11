@@ -10,6 +10,6 @@ pages: 436
 pct: null
 mode: null
 stars: null
-owned: null
+owned: true
 slug: hofstadter-i-am-a-strange-loop
 ---

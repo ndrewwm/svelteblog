@@ -10,6 +10,6 @@ pages: 384
 pct: null
 mode: null
 stars: null
-owned: null
+owned: true
 slug: roberts-torn-apart
 ---
