@@ -21,6 +21,9 @@ export default defineConfig({
 		mdsvex({ 
 			extensions: [".md", ".svx"],
 			math: (latex, { display, meta, filename }) => renderMath(latex, display, filename),
+			templates: {
+				post: "#lib/templates/post.md",
+			}
 		}),
 		sveltekit({ adapter: adapter() })
 	]
