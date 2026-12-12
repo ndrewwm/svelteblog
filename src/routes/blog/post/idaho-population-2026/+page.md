@@ -17,9 +17,6 @@ template: post
   let states = $derived(data.states);
 </script>
 
-<!-- {@debug states} -->
-{@debug idaho}
-
 Here's what Idaho's population has looked like over the past 15 years of available data from the US Census's annual population estimates. The jump during 2020 appears to have been a one-time increase, specific to the pandemic. The state's growth appears to be returning to its pre-2020 trend.
 
 <Plot
