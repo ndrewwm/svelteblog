@@ -22,7 +22,7 @@ export default defineConfig({
 			extensions: [".md", ".svx"],
 			math: (latex, { display, meta, filename }) => renderMath(latex, display, filename),
 			templates: {
-				post: "#lib/templates/post.md",
+				post: "#lib/templates/Post.svelte",
 			}
 		}),
 		sveltekit({ adapter: adapter() })
