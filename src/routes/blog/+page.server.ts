@@ -8,7 +8,7 @@ export function load() {
 	return { 
 		posts: Object.entries(posts).map(([path, metadata]) => ({
 			slug: path.replace('/+page.md', '').split('/').at(-1),
-		...metadata,
+			...metadata,
 		})),
 	};
 }
