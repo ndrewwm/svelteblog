@@ -8,9 +8,9 @@ pages: 484
 slug: deutscher-prophet-vol-1
 added: 2026-11-30
 started: 2026-11-30
-finished: null
-pct: 86
-stars: null
+finished: 2026-12-17
+pct: 100
+stars: 3
 mode: audiobook
 who: null
 ---
