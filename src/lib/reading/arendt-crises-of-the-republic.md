@@ -7,9 +7,9 @@ isbn: 9780156232005
 pages: 249
 slug: arendt-crises-of-the-republic
 added: 2026-11-30
-started: null
+started: 2026-12-29
 finished: null
-pct: 0
+pct: 10
 stars: null
 mode: print
 owned: true
