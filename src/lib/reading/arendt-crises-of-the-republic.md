@@ -9,7 +9,7 @@ slug: arendt-crises-of-the-republic
 added: 2026-11-30
 started: 2026-12-29
 finished: null
-pct: 10
+pct: 20
 stars: null
 mode: print
 owned: true
