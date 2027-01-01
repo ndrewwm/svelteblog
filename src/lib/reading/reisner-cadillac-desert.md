@@ -6,9 +6,9 @@ isbn: 9780140178241
 pages: 582
 slug: reisner-cadillac-desert
 added: 2026-11-01
-started: null
+started: 2026-12-30
 finished: null
-pct: null
+pct: 3
 stars: null
 mode: ebook
 who: jenny
