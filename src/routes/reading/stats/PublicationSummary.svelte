@@ -2,8 +2,8 @@
   import { Plot, AxisX, TickX } from "svelteplot";
   let { selectedYear, books, currentBooks, primaryColor } = $props();
 
-  let currentLast5 = currentBooks.filter(book => (selectedYear - book.year) <= 5).length;
-  let currentMore20 = currentBooks.filter(book => (selectedYear - book.year) > 19).length;
+  let currentLast5 = $derived(currentBooks.filter(book => (selectedYear - book.year) <= 5).length);
+  let currentMore20 = $derived(currentBooks.filter(book => (selectedYear - book.year) > 19).length);
 
   function numberToWord(num: number): string | undefined {
     const digits = new Map([
@@ -36,10 +36,10 @@
   }
 </script>
 
-{#if currentBooks.length > 1}
+{#if currentBooks.length > 0}
   <p class="mb-2">
-    <strong>{numberToWord(currentLast5)}</strong> of the books I finished were published within the last 5 years.
-    <strong>{numberToWord(currentMore20)}</strong> of the books I finished were published more than 20 years ago.
+    <strong>{numberToWord(currentLast5)}</strong> of the books I finished {currentLast5 === 1 ? "was" : "were"} published within the last 5 years.
+    <strong>{numberToWord(currentMore20)}</strong> of the books I finished {currentMore20 === 1 ? "was" : "were"} published more than 20 years ago.
   </p>
 {/if}
 
