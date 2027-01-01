@@ -24,6 +24,10 @@
     The shortest book I read was <em>"{shortestBook}"</em> ({minPages} pages).
     The longest book I read was <em>"{longestBook}"</em> ({maxPages} pages).
   </p>
+{:else if currentBooks.length === 1}
+  <p class="mb-2">
+    I've only read one book this year, thus far. It was <em>"{shortestBook}"</em> ({minPages} pages).
+  </p>
 {/if}
 
 <Plot>
