@@ -20,7 +20,7 @@
   {/if}
   finished reading
   <span style:color={primaryColor}>
-    {currentBooks.length === 1 ? "1 book" : `${currentBooks.length} books.`}
+    {currentBooks.length === 1 ? "1 book." : `${currentBooks.length} books.`}
   </span>
 </div>
 {#if currentBooks.length !== 0}
