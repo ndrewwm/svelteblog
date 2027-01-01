@@ -33,12 +33,12 @@
   let Y_c = km(currentBooks);
 </script>
 
-{#if currentBooks.length > 1}
-  <p class="mb-2">
+<p class="mb-2">
+  {#if currentBooks.length > 1}
     For each book, about <strong>{medianDays} days</strong> passed between the day I started reading and marking it finished.
-    The book that took me the longest to read was <em>{longestBook}</em> ({longestTime} days).
-  </p>
-{/if}
+  {/if}
+  The book that took me the longest to read was <em>{longestBook}</em> ({longestTime} days).
+</p>
 
 <Plot>
   <TickX data={books} x="days" />
@@ -59,6 +59,8 @@
 >
   <Line data={Y} x="x" y="p" />
   <Dot data={Y} x="x" y="p" symbol="plus" />
-  <Line data={Y_c} x="x" y="p"stroke={primaryColor} />
-  <Dot data={Y_c} x="x" y="p" symbol="plus" stroke={primaryColor} />
+  {#if currentBooks.length > 1}
+    <Line data={Y_c} x="x" y="p"stroke={primaryColor} />
+    <Dot data={Y_c} x="x" y="p" symbol="plus" stroke={primaryColor} />
+  {/if}
 </Plot>
