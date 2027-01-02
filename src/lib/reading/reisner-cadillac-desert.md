@@ -8,7 +8,7 @@ slug: reisner-cadillac-desert
 added: 2026-11-01
 started: 2026-12-30
 finished: null
-pct: 3
+pct: 8
 stars: null
 mode: ebook
 who: jenny
